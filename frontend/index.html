@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant for Education</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header style="position: relative;">
+      <img src="book_logo.png" alt="Book Logo" style="position: absolute; top: -5px; left: 10px; width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 6px 15px rgba(0,0,0,0.4); border: 2px solid rgba(56, 189, 248, 0.4);">
+      <img src="logo.png" alt="Gurukul Logo" style="position: absolute; top: -5px; right: 10px; width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 6px 15px rgba(0,0,0,0.4); border: 2px solid rgba(234, 179, 8, 0.5);">
+      <h1>AI Assistant for Education</h1>
+      <p>Learn smarter with AI: ask questions, generate quizzes, get course guidance, project ideas, tutor help, and
+        study notes.</p>
+      <div class="chips">
+        <span>Courses</span>
+        <span>Projects</span>
+        <span>Doubts</span>
+        <span>AI Tutor</span>
+        <span>Study Notes</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Ask a Question</h2>
+        <textarea id="questionInput" placeholder="Type your educational question here..."></textarea>
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+          <button id="askButton">Ask AI</button>
+          <button id="voiceButton" style="background-color: #f43f5e; color: white;">🎤 Use Voice Assistant</button>
+        </div>
+        <div id="voiceStatus" style="color: #10b981; font-style: italic; margin-bottom: 10px;"></div>
+        <div id="answerBox" class="output-box"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Generate Quiz</h2>
+        <input id="quizTopic" type="text" placeholder="Enter quiz topic" />
+        <button id="quizButton">Generate Quiz</button>
+        <div id="quizBox" class="output-box"></div>
+      </section>
+
+      <section class="panel">
+        <h2>AI Study Hub</h2>
+        <input id="recommendTopic" type="text" placeholder="Enter subject, technology or topic" />
+        <div class="row">
+          <select id="recommendType" aria-label="Recommendation type">
+            <option value="courses">Course recommendations</option>
+            <option value="projects">Project ideas</option>
+            <option value="doubts">Clear my doubts</option>
+            <option value="tutor">AI tutor guidance</option>
+          </select>
+          <button id="recommendButton">Get Guidance</button>
+        </div>
+        <div id="recommendBox" class="output-box"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Generate Study Notes</h2>
+        <input id="notesTopic" type="text" placeholder="Enter topic for study notes" />
+        <button id="notesButton">Generate Notes</button>
+        <div id="notesBox" class="output-box"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Backend API: /api/chat, /api/generate-quiz, /api/recommend, /api/study-notes</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
